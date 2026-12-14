@@ -6,8 +6,8 @@
   "marca_1": "Tías",
   "marca_2": "emplea",
   "marca_sub": "IV Feria de Empleo · 2027",
-  "boton_menu_texto": "Hoy contratamos",
-  "boton_menu_enlace": "#hoy-contratamos",
+  "boton_menu_texto": "Inscríbete",
+  "boton_menu_enlace": "https://docs.google.com/forms/d/e/1FAIpQLScZfq0fw7yymbl_QMuDosCyyf7U-czvsWSD4Y1kquSj0NxsXQ/viewform",
   "franja": [
     "Jóvenes",
     "Mujeres +45",

@@ -14,7 +14,11 @@
       "horario": "10:00–10:30",
       "estrella": false,
       "titulo": "El empleo hoy en Lanzarote",
+      "ponente": "",
       "texto": "Empresas y profesionales de recursos humanos explican qué perfiles necesitan, qué vacantes tienen abiertas y cómo seleccionan. Información de primera mano para orientar cada candidatura.",
+      "bio": "",
+      "video_enlace": "",
+      "video_texto": "",
       "nota": "Se invitará a la Federación Turística de Lanzarote y a Asolan.",
       "pendiente": ""
     },
@@ -25,9 +29,13 @@
       "horario": "Cierre · 12:45–13:30",
       "estrella": true,
       "titulo": "El futuro del empleo",
-      "texto": "Una mirada a las oportunidades y competencias que vienen, útil tanto para quien busca su primer empleo como para quien quiere reinventar su trayectoria.",
+      "ponente": "Miriam Fernández",
+      "texto": "Una ponencia para cerrar la mañana con energía: cómo convertir los obstáculos en un punto de partida, tanto si buscas tu primer empleo como si quieres reinventar tu trayectoria.",
+      "bio": "Cantante, actriz y conferenciante madrileña. Nació con una parálisis cerebral y le dijeron que no podría andar. Ganó «Tú sí que vales» en 2008 y su charla «Transforma tu realidad», en TEDxSevilla, supera los 2,6 millones de reproducciones.",
+      "video_enlace": "https://youtu.be/l9EOVWeI0D0",
+      "video_texto": "Ver su charla en TEDxSevilla",
       "nota": "",
-      "pendiente": "Perfil de la ponente pendiente de confirmar."
+      "pendiente": ""
     }
   ]
 }
