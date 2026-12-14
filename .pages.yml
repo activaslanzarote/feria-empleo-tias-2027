@@ -520,10 +520,22 @@ content:
     - name: titulo
       label: Título
       type: string
+    - name: ponente
+      label: Ponente (nombre; vacío = no se muestra)
+      type: string
     - name: texto
       label: Texto
       type: text
       description: 'Para poner algo en negrita, escríbelo entre dos asteriscos: **así**.'
+    - name: bio
+      label: Biografía breve de la ponente (vacío = no se muestra)
+      type: text
+    - name: video_enlace
+      label: Enlace a un vídeo (YouTube…; vacío = no hay botón)
+      type: string
+    - name: video_texto
+      label: Texto del botón del vídeo
+      type: string
     - name: nota
       label: Nota pequeña (ponentes, invitados…)
       type: text

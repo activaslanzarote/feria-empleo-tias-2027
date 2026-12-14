@@ -232,9 +232,12 @@ function ponencias(p) {
         <div class="talk-body">
           <div class="when">${t.etiqueta ? `<span class="pill${t.estrella ? ' y' : ''}">${esc(t.etiqueta)}</span>` : ''}${esc(t.horario)}</div>
           <h3>${esc(t.titulo)}</h3>
+          ${t.ponente ? `<p style="font-family:var(--f-display); font-weight:700; font-size:18px; color:inherit">con ${esc(t.ponente)}</p>` : ''}
           ${t.texto ? `<p>${fmt(t.texto)}</p>` : ''}
+          ${t.bio ? `<p style="font-size:14.5px">${fmt(t.bio)}</p>` : ''}
           ${t.nota ? `<p class="cap">${fmt(t.nota)}</p>` : ''}
           ${t.pendiente ? `<div class="pending">${ico('hourglass')}<span>${fmt(t.pendiente)}</span></div>` : ''}
+          ${t.video_enlace ? `<p style="margin-top:8px"><a class="btn btn-primary" href="${esc(t.video_enlace)}" target="_blank" rel="noopener">${esc(t.video_texto || 'Ver vídeo')} ${ico('right')}</a></p>` : ''}
         </div>
       </article>`).join('\n      ')}
     </div>
@@ -462,7 +465,7 @@ ${g.imagen_redes ? `<meta property="og:image" content="https://www.feriaempleoti
     <nav class="links" aria-label="Secciones">
       ${menu.map((m) => `<a href="#${m.id}">${esc(m.corto)}</a>`).join('\n      ')}
     </nav>
-    ${g.boton_menu_texto ? `<a class="nav-cta" href="${esc(g.boton_menu_enlace || '#hoy-contratamos')}">${esc(g.boton_menu_texto)}</a>` : ''}
+    ${g.boton_menu_texto ? `<a class="nav-cta" href="${esc(g.boton_menu_enlace || '#hoy-contratamos')}"${/^https?:/.test(g.boton_menu_enlace || '') ? ' target="_blank" rel="noopener"' : ''}>${esc(g.boton_menu_texto)}</a>` : ''}
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sheet"><svg class="ico" style="width:16px;height:16px"><use href="#i-menu"/></svg>Secciones</button>
   </div>
   <div class="progress" id="progress"></div>
