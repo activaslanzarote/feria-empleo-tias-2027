@@ -1,0 +1,40 @@
+{
+  "mostrar": true,
+  "etiqueta": "Inscripción gratuita",
+  "titulo": "Elige cómo",
+  "titulo_destacado": "participar",
+  "entradilla": "Es gratis y te lleva un minuto. Elige tu opción y te confirmamos por email.",
+  "opciones": [
+    {
+      "icono": "cal",
+      "para": "Abierta a toda la ciudadanía",
+      "titulo": "Vengo a la feria",
+      "texto": "Habla con las empresas, entrega tu currículum y pasa por el IA Corner. La entrada es libre.",
+      "detalle": "Te enviamos un recordatorio antes de la feria",
+      "boton_texto": "Inscribirme en la feria",
+      "boton_enlace": "https://docs.google.com/forms/d/e/1FAIpQLScZfq0fw7yymbl_QMuDosCyyf7U-czvsWSD4Y1kquSj0NxsXQ/viewform",
+      "destacada": false
+    },
+    {
+      "icono": "cap",
+      "para": "Plazas limitadas",
+      "titulo": "Quiero hacer un taller",
+      "texto": "Cuatro talleres prácticos de 45 minutos: IA para tu CV, entrevistas, búsqueda de empleo y valor de tu experiencia.",
+      "detalle": "Puedes apuntarte a uno en cada ronda",
+      "boton_texto": "Reservar plaza en un taller",
+      "boton_enlace": "https://forms.gle/CLPjfLT8M5XeB4Pa7",
+      "destacada": true
+    },
+    {
+      "icono": "building",
+      "para": "Empresas, asociaciones y centros",
+      "titulo": "Quiero un stand",
+      "texto": "Presenta tus vacantes o tus programas y conecta en persona con el talento de la isla. El stand es gratuito.",
+      "detalle": "Inscripción abierta hasta el 6 de febrero",
+      "boton_texto": "Reservar stand",
+      "boton_enlace": "https://forms.gle/wiVVkNeDh2esecLq9",
+      "destacada": false
+    }
+  ],
+  "boton_flotante": "Inscríbete"
+}

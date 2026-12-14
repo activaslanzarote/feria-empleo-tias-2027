@@ -8,6 +8,6 @@
   "fecha": "4 de marzo de 2027",
   "horario": "09:30–13:30 h",
   "lugar": "Plaza El Pavón, Tías",
-  "boton_texto": "Volver al inicio",
-  "boton_enlace": "#inicio"
+  "boton_texto": "Inscríbete",
+  "boton_enlace": "#inscripcion"
 }
