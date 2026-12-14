@@ -44,7 +44,7 @@ const titular = (t, d, cls = 'h2') => `<h2 class="${cls}">${esc(t)}${d ? ' <em>'
 const g = leer('general');
 const S = {
   portada: leer('portada'), crece: leer('crece'), concepto: leer('concepto'), programa: leer('programa'),
-  ponencias: leer('ponencias'), talleres: leer('talleres'), contratamos: leer('contratamos'),
+  ponencias: leer('ponencias'), inscripcion: leer('inscripcion'), talleres: leer('talleres'), contratamos: leer('contratamos'),
   espacios: leer('espacios'), galeria: leer('galeria'), cierre: leer('cierre'), patrocinadores: leer('patrocinadores'),
 };
 const IDS = { crece: 'crece', concepto: 'concepto', programa: 'programa', ponencias: 'ponencias', talleres: 'talleres', contratamos: 'hoy-contratamos', espacios: 'espacios', galeria: 'galeria' };
@@ -77,6 +77,52 @@ function portada(p) {
     </div>
   </div>
 </section>`;
+}
+
+function inscripcion(c) {
+  if (!visible(c)) return '';
+  const ops = lista(c.opciones);
+  const ext = (u) => (/^https?:/.test(u || '') ? ' target="_blank" rel="noopener"' : '');
+  return `
+<style>
+.insc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:8px}
+@media (max-width:900px){.insc-grid{grid-template-columns:1fr}}
+.insc-card{background:#fff; border:1px solid var(--line); border-radius:26px; padding:28px; display:flex; flex-direction:column; gap:12px; color:var(--ink)}
+.insc-card.star{background:var(--deep); border-color:transparent; color:#fff; box-shadow:0 20px 50px rgba(26,30,48,.25)}
+.insc-ic{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:var(--peach); color:var(--orange-ink)}
+.insc-card.star .insc-ic{background:rgba(247,191,0,.15); color:var(--yellow)}
+.insc-ic .ico{width:24px; height:24px}
+.insc-para{font-family:var(--f-display); font-weight:700; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--purple)}
+.insc-card.star .insc-para{color:var(--yellow)}
+.insc-card h3{font-size:clamp(22px,2.2vw,28px); letter-spacing:-.02em; color:var(--deep)}
+.insc-card.star h3{color:#fff}
+.insc-card p{color:var(--muted)}
+.insc-card.star p{color:rgba(255,255,255,.8)}
+.insc-det{font-size:13.5px; font-weight:600}
+.insc-card .btn{margin-top:auto; align-self:flex-start}
+.fab-insc{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:55; display:none; text-decoration:none; font-family:var(--f-display); font-weight:800; font-size:15px; padding:14px 20px; border-radius:999px; background:var(--yellow); color:var(--ink); box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media (max-width:720px){.fab-insc{display:inline-flex}}
+</style>
+<section class="sec band-paper" id="inscripcion">
+  <div class="wrap">
+    <div class="head rv">
+      ${c.etiqueta ? `<span class="eyebrow">${esc(c.etiqueta)}</span>` : ''}
+      ${titular(c.titulo, c.titulo_destacado)}
+      ${c.entradilla ? `<p class="lead">${fmt(c.entradilla)}</p>` : ''}
+    </div>
+    <div class="insc-grid">
+      ${ops.map((o) => `<article class="insc-card${o.destacada ? ' star' : ''} rv">
+        <div class="insc-ic">${ico(o.icono || 'right')}</div>
+        ${o.para ? `<span class="insc-para">${esc(o.para)}</span>` : ''}
+        <h3>${esc(o.titulo)}</h3>
+        ${o.texto ? `<p>${fmt(o.texto)}</p>` : ''}
+        ${o.detalle ? `<p class="insc-det">${fmt(o.detalle)}</p>` : ''}
+        ${o.boton_texto ? `<a class="btn btn-primary" href="${esc(o.boton_enlace || '#')}"${ext(o.boton_enlace)}>${esc(o.boton_texto)} ${ico('right')}</a>` : ''}
+      </article>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+${c.boton_flotante ? `<a class="fab-insc" href="#inscripcion">${esc(c.boton_flotante)}</a>` : ''}`;
 }
 
 function franja() {
@@ -471,12 +517,14 @@ ${g.imagen_redes ? `<meta property="og:image" content="https://www.feriaempleoti
   <div class="progress" id="progress"></div>
 </header>
 <nav class="sheet" id="sheet" hidden aria-label="Secciones (móvil)">
+  ${visible(S.inscripcion) ? `<a href="#inscripcion" style="color:var(--yellow); font-weight:800">Inscríbete</a>` : ''}
   ${menu.map((m) => `<a href="#${m.id}">${esc(m.largo)}</a>`).join('\n  ')}
 </nav>
 
 <main>
 ${portada(S.portada)}
 ${franja()}
+${inscripcion(S.inscripcion)}
 ${crece(S.crece)}
 ${concepto(S.concepto)}
 ${programa(S.programa)}

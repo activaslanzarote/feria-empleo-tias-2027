@@ -466,6 +466,62 @@ content:
       type: string
       list: true
       description: 'Ejemplo: **10:30** Sala A · IA para encontrar empleo'
+- name: inscripcion
+  label: ✍️ Inscripción
+  type: file
+  path: contenido/inscripcion.json
+  format: json
+  fields:
+  - name: mostrar
+    label: Mostrar esta sección en la web
+    type: boolean
+  - name: etiqueta
+    label: Etiqueta pequeña sobre el titular
+    type: string
+  - name: titulo
+    label: Titular
+    type: string
+  - name: titulo_destacado
+    label: Final del titular (en color)
+    type: string
+  - name: entradilla
+    label: Entradilla
+    type: text
+  - name: opciones
+    label: Opciones de inscripción
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titulo}'
+    fields:
+    - name: icono
+      label: Icono (cal, cap, building, star, tool, spark, store…)
+      type: string
+    - name: para
+      label: Para quién (texto pequeño en mayúsculas)
+      type: string
+    - name: titulo
+      label: Título
+      type: string
+    - name: texto
+      label: Texto
+      type: text
+    - name: detalle
+      label: Detalle (fecha límite, plazas…)
+      type: string
+    - name: boton_texto
+      label: Texto del botón
+      type: string
+    - name: boton_enlace
+      label: Enlace del botón (formulario)
+      type: string
+    - name: destacada
+      label: Destacada (caja oscura)
+      type: boolean
+  - name: boton_flotante
+    label: Botón flotante en el móvil (vacío = no se muestra)
+    type: string
 - name: ponencias
   label: 🎤 Ponencias
   type: file
